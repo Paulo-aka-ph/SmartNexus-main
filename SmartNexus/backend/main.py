@@ -5,6 +5,8 @@ from postgrest.exceptions import APIError
 from fastapi.middleware.cors import CORSMiddleware
 from controller.usuario import router
 from controller.servico import router as servico_router
+from controller import plataforma
+app.include_router(plataforma.router)
 
 
 logger = logging.getLogger("uvicorn.error")

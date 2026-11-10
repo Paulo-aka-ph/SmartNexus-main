@@ -12,4 +12,4 @@ class PlanoEntrada(BaseModel):
     )
 
 class PlanoSaida(PlanoEntrada):
-    id_cliente: int
+    id_plano: int
