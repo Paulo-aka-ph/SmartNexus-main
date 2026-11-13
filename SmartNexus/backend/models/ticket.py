@@ -1,16 +1,19 @@
-from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class OrdEntrada(BaseModel):
-    # O cadastro recebe apenas data e ID do cliente escolhido.
+# Dados recebidos ao cadastrar ou atualizar um ticket
+class TicketEntrada(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    data_ordem_compra: date
-    id_cliente: int = Field(gt=0)
+    usuario_id: int = Field(gt=0)
+    contrato_id: int | None = Field(default=None, gt=0)
+    assunto: str = Field(min_length=1, max_length=150)
+    descricao: str = Field(min_length=1)
+    status: str = Field(min_length=1, max_length=50)
 
 
+# Dados devolvidos pela API
 class TicketSaida(TicketEntrada):
-    id_ordem_compra: int
-    nome_cliente: str
+    ticket_id: int
+
