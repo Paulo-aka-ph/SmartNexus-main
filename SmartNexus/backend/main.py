@@ -11,6 +11,7 @@ from controller.colaborador import router
 from controller.ticket import router
 from controller.contato import router
 from controller.metrica import router
+from controller.pagamento import router
 logger = logging.getLogger("uvicorn.error")
 
 app = FastAPI(
@@ -29,6 +30,8 @@ app.add_middleware(
 app.include_router(router)
 #Rotas do serviço
 app.include_router(servico_router)
+
+app.include_router(pagamento_router)
 
 app.include_router(ativo_criativo_router)
 
