@@ -1,0 +1,80 @@
+from psycopg2.extras import RealDictCursor  # faz o resultado vir como dicionário
+
+from models.log_auditoria import LogAuditoria
+
+
+def criar(conn, dados):
+    """Salva um novo log na tabela."""
+
+    # 1. Confere se os campos obrigatórios foram enviados
+    for campo in ["contrato_id", "colaborador_id", "entidade_alterada", "campo"]:
+        if not dados.get(campo):
+            raise ValueError(f"O campo '{campo}' é obrigatório")
+
+    cur = conn.cursor(cursor_factory=RealDictCursor)
+
+    # 2. Confere se o contrato existe (validação da FK)
+    cur.execute("SELECT 1 FROM contrato WHERE contrato_id = %s", (dados["contrato_id"],))
+    if cur.fetchone() is None:
+        raise LookupError("contrato não encontrado")
+
+    # 3. Confere se o colaborador existe (validação da FK)
+    cur.execute("SELECT 1 FROM colaborador WHERE colaborador_id = %s", (dados["colaborador_id"],))
+    if cur.fetchone() is None:
+        raise LookupError("colaborador não encontrado")
+
+    # 4. Insere o log no banco
+    cur.execute(
+        """
+        INSERT INTO log_auditoria
+            (contrato_id, colaborador_id, entidade_alterada, campo, valor_anterior, valor_novo)
+        VALUES (%s, %s, %s, %s, %s, %s)
+        RETURNING *
+        """,
+        (
+            dados["contrato_id"],
+            dados["colaborador_id"],
+            dados["entidade_alterada"],
+            dados["campo"],
+            dados.get("valor_anterior"),
+            dados.get("valor_novo"),
+        ),
+    )
+    linha = cur.fetchone()
+    conn.commit()
+
+    # 5. Transforma a linha em objeto do model e devolve como dicionário
+    return LogAuditoria(**linha).to_dict()
+
+
+def listar(conn):
+    """Retorna todos os logs, já com o nome do colaborador (JOIN)."""
+    cur = conn.cursor(cursor_factory=RealDictCursor)
+    cur.execute(
+        """
+        SELECT l.log_id, l.contrato_id, l.colaborador_id,
+               c.nome AS colaborador_nome,
+               l.entidade_alterada, l.campo,
+               l.valor_anterior, l.valor_novo, l.data_alteracao
+        FROM log_auditoria l
+        JOIN colaborador c ON c.colaborador_id = l.colaborador_id
+        ORDER BY l.data_alteracao DESC
+        """
+    )
+    linhas = cur.fetchall()
+
+    # O JOIN traz o campo extra colaborador_nome, por isso devolvo direto os dicionários
+    for linha in linhas:
+        linha["data_alteracao"] = str(linha["data_alteracao"])
+    return linhas
+
+
+def buscar_por_id(conn, log_id):
+    """Retorna um log específico pelo log_id (ou None se não existir)."""
+    cur = conn.cursor(cursor_factory=RealDictCursor)
+    cur.execute("SELECT * FROM log_auditoria WHERE log_id = %s", (log_id,))
+    linha = cur.fetchone()
+
+    if linha is None:
+        return None
+    return LogAuditoria(**linha).to_dict()

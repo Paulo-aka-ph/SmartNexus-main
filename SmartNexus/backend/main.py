@@ -3,15 +3,18 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from postgrest.exceptions import APIError
 from fastapi.middleware.cors import CORSMiddleware
-from controller.usuario import router
+from controller.usuario import router as usuario_router
 from controller.servico import router as servico_router
-from controller import router as plataforma
-from controller.ativocriativo import router 
-from controller.colaborador import router 
-from controller.ticket import router
-from controller.contato import router
-from controller.metrica import router
-from controller.pagamento import router
+from controller. plataforma import router as plataforma_router
+from controller. ativo_criativo import router as  ativo_criativo_router
+from controller.colaborador import router as colaborador_router
+from controller.ticket import router as ticket_router
+from controller.contato import router as contato_router
+from controller.metrica import router as metrica_router
+from controller.pagamento import router as pagamento_router
+from controller.plano_plataforma import router as plano_plataforma_router
+from controller.fatura import router as fatura_router
+from controller.plano_servico import router as plano_servico_router
 logger = logging.getLogger("uvicorn.error")
 
 app = FastAPI(
@@ -27,11 +30,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 # Registra as rotas de usuário
-app.include_router(router)
 #Rotas do serviço
 app.include_router(servico_router)
 
 app.include_router(pagamento_router)
+
+app.include_router(plano_servico_router)
+
+app.include_router(fatura_router)
 
 app.include_router(ativo_criativo_router)
 
@@ -39,11 +45,15 @@ app.include_router(metrica_router)
 
 app.include_router(contato_router)
 
+app.include_router(plano_plataforma_router)
+
 app.include_router(ticket_router)
 
-app.include_router()
+app.include_router(usuario_router)
 
-app.include_router(plataforma.router)
+app.include_router(colaborador_router)
+
+app.include_router(plataforma_router)
 
 @app.exception_handler(APIError)
 async def tratar_erro_supabase(request: Request, erro: APIError):
