@@ -145,3 +145,33 @@
     font-size: 0.9rem;
     opacity: 0.85;
 }
+
+/* ===== Visual unificado Smart Nexus ===== */
+body { background:#f7faff; color:#18324d; font-family:Arial,Helvetica,sans-serif; }
+header.navbar { min-height:76px;padding:14px max(5%,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border-bottom:1px solid #e5edf6;box-shadow:0 5px 24px rgba(20,55,95,.05); }
+.navbar .logo { display:flex;align-items:center;gap:9px;color:#123d70;font-size:1.35rem;font-weight:800;text-decoration:none;white-space:nowrap; }
+.navbar .logo span:last-child { color:#f47b20; }
+.logo-simbolo { display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#1456a0;color:#fff!important;font-size:1.1rem; }
+.navbar .menu { display:flex;align-items:center;flex-wrap:wrap;gap:12px 23px; }
+.navbar .menu a { color:#34516f;text-decoration:none;font-size:.9rem;font-weight:700;transition:.2s; }
+.navbar .menu a:hover,.navbar .menu a[aria-current="page"] { color:#ed761c; }
+.navbar .menu .menu-cta { padding:11px 17px;border-radius:10px;background:#f47b20;color:#fff; }
+.navbar .menu .menu-cta:hover { background:#d96513;color:#fff; }
+.planos-titulo { padding:64px 8% 20px; }
+.planos-titulo h1 { color:#123d70;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-1.2px; }
+.planos-titulo h1 span { color:#f47b20; }
+.planos-titulo p { color:#667b91; }
+.planos-lista { max-width:1240px;margin:auto;gap:24px; }
+.card-plano { border:1px solid #e2eaf3;border-radius:22px;padding:34px 28px;box-shadow:0 14px 38px rgba(19,57,96,.08); }
+.card-plano h2 { color:#153f6b;font-size:1.7rem; }
+.plano-desc,.plano-tipo { color:#6b7e91; }
+.plano-preco { color:#175a9b; }
+.plano-recursos li { border-color:#edf1f6;color:#455d75;line-height:1.5; }
+.plano-recursos li::before { color:#ed781e; }
+.plano-mensal { background:#fff4e9;color:#96501c; }
+.card-plano .btn { background:#f47b20;color:#fff;border-radius:11px;padding:14px 18px;box-shadow:none;font-size:.9rem; }
+.card-plano .btn:hover { background:#d96513; }
+.card-plano.destaque { border:2px solid #f47b20;box-shadow:0 20px 48px rgba(244,123,32,.14); }
+.selo { background:#f47b20; }
+.planos-aviso { color:#667b91;line-height:1.6; }
+@media(max-width:760px) { header.navbar { flex-direction:column; } .navbar .menu { justify-content:center; } .card-plano.destaque { transform:none; } .card-plano.destaque:hover { transform:translateY(-6px); } }

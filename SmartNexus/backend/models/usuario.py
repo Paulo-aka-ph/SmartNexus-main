@@ -1,13 +1,17 @@
 from datetime import datetime
-from decimal import Decimal
 from pydantic import BaseModel, Field
 
 
 class usuarioEntrada(BaseModel):
     razao_social: str = Field(min_length=1, max_length=150)
-    cnpj: Decimal = Field(max_digits=14)
+
+    # Aceita CNPJ com ou sem formatação
+    cnpj: str = Field(min_length=14, max_length=18)
+
     email: str = Field(min_length=1, max_length=150)
-    telefone: Decimal = Field(max_digits=11)
+
+    # Telefone deve ser texto, não Decimal
+    telefone: str = Field(min_length=1, max_length=20)
 
 
 class usuarioSaida(usuarioEntrada):

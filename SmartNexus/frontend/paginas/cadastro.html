@@ -67,6 +67,16 @@
             inputmode="tel"
             required>
 
+            <label class="campo-senha" for="senha">Senha</label>
+            <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Crie uma senha"
+            autocomplete="new-password"
+            minlength="8">
+            <small class="aviso-senha">Use pelo menos 8 caracteres. A integração para salvar a senha ainda precisa ser adicionada ao backend.</small>
+
             <p id="msg-cadastro" class="msg" role="alert"></p>
 
             <button type="submit">

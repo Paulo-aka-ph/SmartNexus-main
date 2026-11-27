@@ -50,7 +50,7 @@ def listar_usuario():
         resposta = (
             supabase.table("usuario")
             .select("*")
-            .order("id_usuario")
+            .order("usuario_id")
             .execute()
         )
 
@@ -65,15 +65,15 @@ def listar_usuario():
 
 # CONSULTAR UM USUÁRIO PELO ID
 @router.get(
-    "/{id_usuario}",
+    "/{usuario_id}",
     response_model=usuarioSaida
 )
-def consultar_usuario(id_usuario: int):
+def consultar_usuario(usuario_id: int):
     try:
         resposta = (
             supabase.table("usuario")
             .select("*")
-            .eq("id_usuario", id_usuario)
+            .eq("usuario_id", usuario_id)
             .execute()
         )
 
@@ -94,11 +94,11 @@ def consultar_usuario(id_usuario: int):
 
 # ATUALIZAR USUÁRIO
 @router.put(
-    "/{id_usuario}",
+    "/{usuario_id}",
     response_model=usuarioSaida
 )
 def atualizar_usuario(
-    id_usuario: int,
+    usuario_id: int,
     dados: usuarioEntrada
 ):
     try:
@@ -107,7 +107,7 @@ def atualizar_usuario(
         resposta = (
             supabase.table("usuario")
             .update(conteudo)
-            .eq("id_usuario", id_usuario)
+            .eq("usuario_id", usuario_id)
             .execute()
         )
 
@@ -128,15 +128,15 @@ def atualizar_usuario(
 
 # EXCLUIR USUÁRIO
 @router.delete(
-    "/{id_usuario}",
+    "/{usuario_id}",
     status_code=status.HTTP_204_NO_CONTENT
 )
-def excluir_usuario(id_usuario: int):
+def excluir_usuario(usuario_id: int):
     try:
         resposta = (
             supabase.table("usuario")
             .delete()
-            .eq("id_usuario", id_usuario)
+            .eq("usuario_id", usuario_id)
             .execute()
         )
 

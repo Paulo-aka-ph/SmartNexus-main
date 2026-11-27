@@ -782,3 +782,32 @@
         transition: none;
     }
 }
+
+
+/* ===== Identidade visual compartilhada ===== */
+.pagina-demandas { --ciano:#eaf3ff;--violeta:#1456a0;--violeta-claro:#edf5ff;--laranja:#f47b20;--laranja-escuro:#cf5c0b;--tinta:#15324f;--cinza:#657b91;--linha:#dfe9f4;--fundo:#f7faff;--acento:#1456a0;--acento-claro:#edf5ff; }
+.pagina-demandas .topo { background:#fff;border-bottom:1px solid #e5edf6;box-shadow:0 5px 24px rgba(20,55,95,.05);padding:14px max(5%,calc((100% - 1220px)/2)); }
+.pagina-demandas .topo .logo { display:flex;align-items:center;gap:9px;color:#123d70;font-size:1.35rem;text-decoration:none; }
+.pagina-demandas .topo .logo span:last-child { color:#f47b20; }
+.pagina-demandas .logo-simbolo { display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#1456a0;color:#fff!important;font-weight:800; }
+.pagina-demandas .topo .menu { align-items:center;flex-wrap:wrap;gap:12px 22px; }
+.pagina-demandas .topo .menu a { color:#34516f; }
+.pagina-demandas .topo .menu a:hover,.pagina-demandas .topo .menu a[aria-current="page"] { color:#ed761c;text-decoration:none; }
+.pagina-demandas .topo .menu .menu-cta { padding:10px 16px;border-radius:10px;background:#f47b20;color:#fff; }
+.pagina-demandas .demanda-titulo h1 { color:#123d70;font-size:clamp(2rem,4vw,2.65rem);letter-spacing:-1px; }
+.pagina-demandas .demanda-titulo p { color:#657b91; }
+.pagina-demandas .bloco-selecao,.pagina-demandas .painel { border:1px solid #e3ebf4;box-shadow:0 14px 36px rgba(20,55,95,.07); }
+.pagina-demandas .bloco-selecao legend { color:#153f6b; }
+.pagina-demandas .opcao-prata .opcao-corpo::before { background:#6c9bc8; }
+.pagina-demandas .opcao-gold .opcao-corpo::before { background:#f47b20; }
+.pagina-demandas .opcao-diamond .opcao-corpo::before { background:#1456a0; }
+.pagina-demandas .opcao input:checked + .opcao-corpo { border-color:#1456a0;background:#edf5ff; }
+.pagina-demandas .opcao-prata input:checked + .opcao-corpo { border-color:#6c9bc8;background:#f0f6fc; }
+.pagina-demandas .opcao-gold input:checked + .opcao-corpo { border-color:#f47b20;background:#fff5eb; }
+.pagina-demandas .opcao-diamond input:checked + .opcao-corpo { border-color:#1456a0;background:#edf5ff; }
+.pagina-demandas .opcao-corpo em { color:#1456a0; }
+.pagina-demandas .lateral { background:linear-gradient(155deg,#174f87,#12365f);box-shadow:0 14px 34px rgba(20,55,95,.17); }
+.pagina-demandas .passo-num { color:#1456a0; }
+.pagina-demandas .enviar,.pagina-demandas button[type="submit"] { background:#f47b20; }
+.pagina-demandas .enviar:hover,.pagina-demandas button[type="submit"]:hover { background:#d96513; }
+@media(max-width:850px) { .pagina-demandas .topo { flex-direction:column; } .pagina-demandas .topo .menu { justify-content:center; } }
