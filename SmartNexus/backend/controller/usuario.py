@@ -1,7 +1,8 @@
-from fastapi import APIRouter, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from postgrest.exceptions import APIError
 from database import supabase
 from models.usuario import usuarioEntrada, usuarioSaida
+from controller.auth import obter_usuario_autenticado
 
 
 router = APIRouter(
@@ -16,14 +17,19 @@ import traceback   # no topo do arquivo, junto com os outros imports
 
 @router.post("", response_model=usuarioSaida,
              status_code=status.HTTP_201_CREATED)
-def cadastrar_usuario(dados: usuarioEntrada):
+def cadastrar_usuario(
+    dados: usuarioEntrada,
+    auth_user_id: str = Depends(obter_usuario_autenticado)
+):
     conteudo = dados.model_dump(mode="json")
+    conteudo["auth_user_id"] = auth_user_id
     print("ENVIANDO PARA O SUPABASE:", conteudo)
 
     try:
         resposta = (
             supabase.table("usuario")
             .insert(conteudo)
+            .select("*")
             .execute()
         )
     except Exception as erro:
@@ -40,26 +46,24 @@ def cadastrar_usuario(dados: usuarioEntrada):
         )
     return resposta.data[0]
 
-# LISTAR TODOS OS USUÁRIOS
+# LISTAR USUÁRIO DA SESSÃO (não expõe os registros de outras empresas)
 @router.get(
     "",
     response_model=list[usuarioSaida]
 )
-def listar_usuario():
+def listar_usuario(auth_user_id: str = Depends(obter_usuario_autenticado)):
     try:
         resposta = (
             supabase.table("usuario")
             .select("*")
-            .order("usuario_id")
+            .eq("auth_user_id", auth_user_id)
             .execute()
         )
-
         return resposta.data or []
-
     except APIError as erro:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Erro ao consultar os usuários no Supabase."
+            detail="Erro ao consultar o usuário autenticado no Supabase."
         ) from erro
 
 
@@ -68,12 +72,13 @@ def listar_usuario():
     "/{usuario_id}",
     response_model=usuarioSaida
 )
-def consultar_usuario(usuario_id: int):
+def consultar_usuario(usuario_id: int, auth_user_id: str = Depends(obter_usuario_autenticado)):
     try:
         resposta = (
             supabase.table("usuario")
             .select("*")
             .eq("usuario_id", usuario_id)
+            .eq("auth_user_id", auth_user_id)
             .execute()
         )
 
@@ -99,7 +104,8 @@ def consultar_usuario(usuario_id: int):
 )
 def atualizar_usuario(
     usuario_id: int,
-    dados: usuarioEntrada
+    dados: usuarioEntrada,
+    auth_user_id: str = Depends(obter_usuario_autenticado)
 ):
     try:
         conteudo = dados.model_dump(mode="json")
@@ -108,6 +114,8 @@ def atualizar_usuario(
             supabase.table("usuario")
             .update(conteudo)
             .eq("usuario_id", usuario_id)
+            .eq("auth_user_id", auth_user_id)
+            .select("*")
             .execute()
         )
 
@@ -131,12 +139,13 @@ def atualizar_usuario(
     "/{usuario_id}",
     status_code=status.HTTP_204_NO_CONTENT
 )
-def excluir_usuario(usuario_id: int):
+def excluir_usuario(usuario_id: int, auth_user_id: str = Depends(obter_usuario_autenticado)):
     try:
         resposta = (
             supabase.table("usuario")
             .delete()
             .eq("usuario_id", usuario_id)
+            .eq("auth_user_id", auth_user_id)
             .execute()
         )
 

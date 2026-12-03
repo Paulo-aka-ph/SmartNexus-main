@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from postgrest.exceptions import APIError
 from fastapi.middleware.cors import CORSMiddleware
 from controller.usuario import router as usuario_router
+from controller.auth import router as auth_router
 from controller.servico import router as servico_router
 from controller. plataforma import router as plataforma_router
 from controller. ativo_criativo import router as  ativo_criativo_router
@@ -50,6 +51,7 @@ app.include_router(plano_plataforma_router)
 app.include_router(ticket_router)
 
 app.include_router(usuario_router)
+app.include_router(auth_router)
 
 app.include_router(colaborador_router)
 

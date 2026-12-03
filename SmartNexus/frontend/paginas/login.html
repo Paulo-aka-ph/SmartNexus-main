@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Smart Nexus</title>
+    <link rel="stylesheet" href="../estilo/cadastro.css">
+    <style>
+        .right h2:after { content: "Acesse sua conta com e-mail e senha."; }
+        .link-cadastro { display:block; margin-top:18px; color:#315477; text-align:center; font-size:.85rem; text-decoration:none; }
+        .link-cadastro:hover { color:#ff8a24; text-decoration:underline; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="left">
+            <h1>Smart Nexus</h1>
+            <h2>Bem-vindo de volta!</h2>
+            <p>Acesse sua conta para acompanhar seus projetos e gerenciar o perfil da sua empresa.</p>
+            <a href="cadastro.html" class="btn-outline">Criar uma conta</a>
+        </section>
+
+        <section class="right">
+            <h2>Entrar</h2>
+            <form id="form-login" novalidate>
+                <label class="campo-senha" for="email-login">E-mail</label>
+                <input id="email-login" type="email" name="email" placeholder="E-mail cadastrado" autocomplete="username" maxlength="150" required>
+
+                <label class="campo-senha" for="senha-login">Senha</label>
+                <input id="senha-login" type="password" name="senha" placeholder="Sua senha" autocomplete="current-password" required>
+
+                <p id="msg-login" class="msg" role="alert" aria-live="polite"></p>
+                <button type="submit">Entrar</button>
+                <a class="link-cadastro" href="cadastro.html">Ainda não possui conta? Criar conta</a>
+            </form>
+        </section>
+    </main>
+
+    <button class="btn-voltar" type="button" onclick="window.location.href='cadastro.html'" aria-label="Voltar ao cadastro">←</button>
+    <script src="../js/login.js"></script>
+</body>
+</html>
